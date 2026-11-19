@@ -16,7 +16,7 @@ soal dengan banyak segitiga, soal cerita tanpa gambar, dan kebutuhan kertas core
 | Beranda | Progres belajar, tantangan harian + streak, game Tebak Kilat, fakta seru |
 | Materi | 9 topik dari *Modul 5 Teorema Pythagoras* dan *Buku Matematika Kelas VIII Bab 2*, dengan kuis yang menjelaskan letak kesalahan |
 | Contoh Soal | 41 soal dalam 7 sub-bab, pembahasan *Diketahui → Ditanya → Jawab → Jadi* |
-| Latihan | 18 level dalam 3 dunia (bantuan berkurang tiap dunia), soal acak, salah = mundur 1 level, ujian akhir dengan rekomendasi materi |
+| Latihan | 18 level dalam 3 dunia (bantuan berkurang tiap dunia), soal acak, salah = ulangi level yang sama (tidak mundur), ujian akhir dengan rekomendasi materi |
 | Lainnya | Kertas coretan, bisa dipasang seperti aplikasi (PWA) dan dibuka offline, akun siswa (Firebase) |
 
 ## Pembagian Python dan JavaScript
@@ -38,7 +38,7 @@ membangun web siap online.
 | File | Fungsi |
 |---|---|
 | `static/materi.js` | Langkah demi langkah, kuis + catatan kesalahan, kertas coretan |
-| `static/latihan.js` | Pembuat 24 jenis soal acak, peta level, aturan mundur level, ujian & rekomendasi materi |
+| `static/latihan.js` | Pembuat 24 jenis soal acak, peta level, aturan ulangi level, ujian & rekomendasi materi |
 | `static/beranda.js` | Sapaan, progres, tantangan harian, Tebak Kilat |
 | `static/hujan.js`, `static/jejak.js` | Hujan apel & clover, jejak kursor |
 | `static/pasang.js` | Pasang sebagai aplikasi + pemberitahuan "Web sedang diupdate" |

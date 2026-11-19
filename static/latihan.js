@@ -997,17 +997,10 @@ function periksa(benar, nilai, teksJawaban) {
         return;
     }
 
-    // --- jawaban salah: level gagal, mundur ke level sebelumnya ---
+    // --- jawaban salah: level gagal, ulangi level yang sama (tidak mundur) ---
     const nomor = sesi.level.nomor;
-    const diPerbatasan = nomor === data.buka;
-    const tujuan = diPerbatasan ? Math.max(1, nomor - 1) : nomor;
-    if (diPerbatasan) {
-        data.buka = tujuan;
-        simpanData();
-    }
     const catatan = s.tipe === "isian" ? s.catatan(nilai) : (nilai.catatan || "");
-    const teksTombol = !diPerbatasan ? `Ulangi Level ${nomor}`
-        : nomor === 1 ? "Ulangi Level 1" : `Mundur ke Level ${tujuan}`;
+    const teksTombol = `Ulangi Level ${nomor}`;
 
     umpan.className = "umpan salah";
     umpan.innerHTML = `
@@ -1017,15 +1010,13 @@ function periksa(benar, nilai, teksJawaban) {
         <details open><summary>Pembahasan</summary>${s.pembahasan}</details>
         ${linkMateri(s.topik)}
         <div class="info-mundur">
-            ${diPerbatasan && nomor > 1
-                ? `⬅️ Aturannya: salah satu soal berarti <b>mundur ke Level ${tujuan}</b>. Selesaikan lagi Level ${tujuan} untuk membuka Level ${nomor}.`
-                : `🔁 Coba lagi dari awal level. Soalnya akan diacak ulang.`}
+            🔁 Kamu tetap di <b>Level ${nomor}</b>. Coba lagi dari awal level, soalnya akan diacak ulang.
         </div>
         <div class="baris-tombol">
             <button type="button" class="tombol-lanjut" id="tombol-mundur">${teksTombol}</button>
             <button type="button" class="tombol-kedua" id="tombol-peta">Kembali ke peta</button>
         </div>`;
-    $("tombol-mundur").addEventListener("click", () => mulaiLevel(tujuan));
+    $("tombol-mundur").addEventListener("click", () => mulaiLevel(nomor));
     $("tombol-peta").addEventListener("click", tutupArena);
 }
 
