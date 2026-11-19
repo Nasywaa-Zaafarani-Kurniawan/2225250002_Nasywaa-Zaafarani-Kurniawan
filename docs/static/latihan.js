@@ -853,6 +853,7 @@ function tutupArena() {
     $("arena").hidden = true;
     document.body.classList.remove("arena-terbuka");
     sesi = null;
+    window.PhynKonteksSoal = null;
     gambarPeta();
 }
 
@@ -894,6 +895,11 @@ function tampilSoal() {
     const s = sesi.soal[sesi.ke];
     const dunia = sesi.mode === "level" ? sesi.level.dunia : null;
     const bantuan = dunia && dunia.bantuan;
+
+    // konteks untuk Asisten Belajar (asisten.js): soal yang sedang dikerjakan
+    const wadahTeks = document.createElement("div");
+    wadahTeks.innerHTML = s.teks;
+    window.PhynKonteksSoal = { mode: sesi.mode, teks: wadahTeks.textContent };
 
     const isian = s.tipe === "isian"
         ? `<form class="jawab-soal" id="form-jawab">

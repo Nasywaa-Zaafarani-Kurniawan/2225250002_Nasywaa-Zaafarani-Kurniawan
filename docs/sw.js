@@ -3,7 +3,7 @@
    Menyimpan semua halaman supaya aplikasi bisa dibuka tanpa internet.
    File ini adalah templat: app.py mengisi nomor versi dan daftar berkas.
    ========================================================= */
-const VERSI = "96658da882";
+const VERSI = "5a142effd6";
 const CACHE = "phyn-" + VERSI;
 const BERKAS = [
     "./",
@@ -33,6 +33,9 @@ const BERKAS = [
     "gambar/tangga.svg",
     "static/akun-gabung.js",
     "static/akun.js",
+    "static/asisten-config.js",
+    "static/asisten.css",
+    "static/asisten.js",
     "static/beranda.css",
     "static/beranda.js",
     "static/contoh.css",

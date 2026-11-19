@@ -29,6 +29,7 @@ membangun web siap online.
 
 | File | Fungsi |
 |---|---|
+| `asisten.py`, `asisten_aturan.md` | **Asisten Belajar**: rute `/api/asisten` yang meneruskan pertanyaan siswa ke API DeepSeek (API Key dari `.env`), dengan aturan bimbingan Mathematical Literacy, RMT, dan Cognitive Load |
 | `app.py` | Aplikasi **Flask**: route setiap halaman, data daftar materi (`TOPIK`) dan sub-bab contoh soal (`KATEGORI_CONTOH`), pembuat gambar SVG, manifest aplikasi, dan *service worker* (daftar file offline + nomor versi otomatis dari *hash* isi file) |
 | `build.py` | Menjalankan semua route Flask lalu menyimpan hasilnya sebagai file HTML statis di folder `docs/`, karena GitHub Pages tidak bisa menjalankan Python |
 | `templates/` | Template **Jinja** (bagian dari Flask), misalnya `kerangka.html` sebagai kerangka bersama dan `materi/*.html` untuk isi tiap materi |
@@ -43,6 +44,7 @@ membangun web siap online.
 | `static/hujan.js`, `static/jejak.js` | Hujan apel & clover, jejak kursor |
 | `static/pasang.js` | Pasang sebagai aplikasi + pemberitahuan "Web sedang diupdate" |
 | `static/akun.js`, `static/akun-gabung.js` | Login siswa dan penyimpanan progres online (Firebase) |
+| `static/asisten.js`, `static/asisten-config.js` | Kotak chat Asisten Belajar; mengirim pertanyaan ke backend, bukan langsung ke DeepSeek |
 
 ## Menjalankan di laptop
 
@@ -64,6 +66,23 @@ git push
 
 GitHub Pages memperbarui website dalam 1–2 menit. Siswa yang sedang membuka web akan melihat
 pemberitahuan **"🔄 Web sedang diupdate…"** lalu otomatis mendapat versi terbaru.
+
+## Asisten Belajar (DeepSeek)
+
+Chatbot yang **membimbing siswa langkah demi langkah** tanpa langsung memberi jawaban akhir.
+
+```
+browser siswa  →  backend Flask (/api/asisten, API Key di .env)  →  API DeepSeek
+```
+
+1. Salin `.env.example` menjadi `.env`, lalu isi `DEEPSEEK_API_KEY` (dari https://platform.deepseek.com).
+   File `.env` **tidak ikut ter-upload** ke GitHub karena tercantum di `.gitignore`.
+2. Jalankan `python app.py`, buka http://127.0.0.1:5000/, lalu klik tombol **🤖 Asisten**.
+3. Cara asisten membimbing diatur di `asisten_aturan.md` (tahapan Mathematical Literacy, RMT,
+   Cognitive Load, dan kesulitan siswa dari hasil wawancara).
+4. Agar asisten bisa dipakai di web GitHub Pages, backend perlu di-online-kan (misalnya Render,
+   *start command* `gunicorn app:app`, API Key diisi di *Environment Variables*), lalu alamat
+   backend ditulis di `static/asisten-config.js`.
 
 ## Akun siswa (opsional)
 

@@ -4,7 +4,12 @@ from pathlib import Path
 
 from flask import Flask, render_template, Response, send_from_directory
 
+from asisten import asisten
+
 app = Flask(__name__)
+
+# Asisten Belajar (chatbot DeepSeek): rute /api/asisten ada di asisten.py
+app.register_blueprint(asisten)
 
 @app.route("/")
 def landing():
