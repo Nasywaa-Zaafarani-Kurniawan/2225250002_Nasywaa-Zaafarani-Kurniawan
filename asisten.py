@@ -42,12 +42,11 @@ baca_env()
 ALAMAT_DEEPSEEK = "https://api.deepseek.com/chat/completions"
 MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
 
-# Web yang boleh memanggil backend ini (CORS): web di GitHub Pages + laptop
-IZIN_ASAL = [a.strip().rstrip("/") for a in os.environ.get(
-    "IZIN_ASAL",
-    "https://nasywaa-zaafarani-kurniawan.github.io,https://s3phynthealien.github.io,"
-    "http://127.0.0.1:5000,http://localhost:5000",
-).split(",") if a.strip()]
+# Web yang boleh memanggil backend ini (CORS).
+# Laptop selalu boleh; alamat web GitHub Pages ditulis di IZIN_ASAL pada .env
+# (atau Environment Variables di hosting), dipisah koma.
+IZIN_ASAL = ["http://127.0.0.1:5000", "http://localhost:5000"] + [
+    a.strip().rstrip("/") for a in os.environ.get("IZIN_ASAL", "").split(",") if a.strip()]
 
 # Batas supaya biaya API tetap kecil
 MAKS_RIWAYAT = 12       # jumlah pesan terakhir yang dikirim ke AI
