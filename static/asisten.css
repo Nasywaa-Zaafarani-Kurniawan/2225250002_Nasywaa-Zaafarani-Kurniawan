@@ -1,11 +1,14 @@
 /* =========================================================
    Asisten Belajar (kotak chat). Warna mengikuti materi.css
    ========================================================= */
-.tombol-asisten {
+.peluncur-asisten {
     position: fixed;
     right: 20px;
     bottom: 84px;              /* di atas tombol Coretan */
     z-index: 65;               /* di atas arena latihan */
+}
+.peluncur-asisten[hidden] { display: none; }
+.tombol-asisten {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -19,7 +22,23 @@
     cursor: pointer;
 }
 .tombol-asisten:hover { transform: translateY(-2px); }
-.tombol-asisten[hidden] { display: none; }
+.sembunyikan-asisten {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid var(--teks, #2b1d1e);
+    border-radius: 50%;
+    background: var(--krem-terang, #fcf9f3);
+    color: var(--teks, #2b1d1e);
+    font: 800 11px "Plus Jakarta Sans", Arial, sans-serif;
+    cursor: pointer;
+}
+.sembunyikan-asisten:hover { background: var(--merah, #7d2027); color: var(--krem-terang, #fcf9f3); }
 
 .asisten {
     position: fixed;
@@ -61,6 +80,15 @@
     cursor: pointer;
 }
 .asisten-ikon:hover { background: #fcf9f322; }
+.asisten-tutup {
+    width: auto;
+    padding: 0 12px;
+    border-color: var(--krem-terang, #fcf9f3);
+    background: var(--krem-terang, #fcf9f3);
+    color: var(--merah, #7d2027);
+    font-size: 14px;
+}
+.asisten-tutup:hover { background: var(--emas-muda, #f3e6cc); }
 
 .asisten-isi {
     flex: 1;
@@ -142,6 +170,7 @@
 .asisten-form button:disabled { opacity: .5; cursor: wait; }
 
 @media (max-width: 520px) {
-    .tombol-asisten { right: 16px; bottom: 80px; padding: 11px 15px; }
+    .peluncur-asisten { right: 16px; bottom: 80px; }
+    .tombol-asisten { padding: 11px 15px; }
     .asisten { right: 16px; left: 16px; bottom: 16px; width: auto; height: calc(100vh - 96px); }
 }

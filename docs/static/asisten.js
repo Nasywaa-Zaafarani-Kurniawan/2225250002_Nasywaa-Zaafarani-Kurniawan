@@ -28,11 +28,13 @@
     const simpan = () => { try { sessionStorage.setItem(KUNCI_SIMPAN, JSON.stringify(riwayat.slice(-30))); } catch (e) { /* abaikan */ } };
 
     // --- tampilan ---
-    const tombol = document.createElement("button");
-    tombol.type = "button";
-    tombol.className = "tombol-asisten";
-    tombol.setAttribute("aria-label", "Buka Asisten Belajar");
-    tombol.innerHTML = "🤖 <span>Asisten</span>";
+    // tombol pembuka + tanda ✕ kecil untuk menyembunyikannya
+    const peluncur = document.createElement("div");
+    peluncur.className = "peluncur-asisten";
+    peluncur.innerHTML = `
+        <button type="button" class="tombol-asisten" aria-label="Buka Asisten Belajar">🤖 <span>Asisten</span></button>
+        <button type="button" class="sembunyikan-asisten" aria-label="Sembunyikan tombol Asisten" title="Sembunyikan">✕</button>`;
+    const tombol = peluncur.querySelector(".tombol-asisten");
 
     const panel = document.createElement("section");
     panel.className = "asisten";
@@ -45,7 +47,7 @@
                 <span>Membimbing langkah demi langkah</span>
             </div>
             <button type="button" class="asisten-ikon" id="asisten-baru" title="Mulai percakapan baru">↺</button>
-            <button type="button" class="asisten-ikon" id="asisten-tutup" aria-label="Tutup asisten">✕</button>
+            <button type="button" class="asisten-ikon asisten-tutup" id="asisten-tutup" aria-label="Tutup asisten">Tutup ✕</button>
         </header>
         <div class="asisten-isi" id="asisten-isi" aria-live="polite"></div>
         <div class="asisten-saran" id="asisten-saran"></div>
@@ -54,7 +56,7 @@
             <button type="submit" id="asisten-kirim" aria-label="Kirim">➤</button>
         </form>`;
 
-    document.body.append(tombol, panel);
+    document.body.append(peluncur, panel);
     const isi = panel.querySelector("#asisten-isi");
     const saran = panel.querySelector("#asisten-saran");
     const form = panel.querySelector("#asisten-form");
@@ -149,18 +151,20 @@
 
     function buka() {
         panel.hidden = false;
-        tombol.hidden = true;
+        peluncur.hidden = true;
         gambarUlang();
         masukan.focus();
     }
 
     function tutup() {
         panel.hidden = true;
-        tombol.hidden = false;
+        peluncur.hidden = false;
         tombol.focus();
     }
 
     tombol.addEventListener("click", buka);
+    // ✕ di tombol Asisten: sembunyikan sampai halaman dibuka lagi
+    peluncur.querySelector(".sembunyikan-asisten").addEventListener("click", () => { peluncur.hidden = true; });
     panel.querySelector("#asisten-tutup").addEventListener("click", tutup);
     panel.querySelector("#asisten-baru").addEventListener("click", () => {
         riwayat = [];
