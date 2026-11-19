@@ -3,7 +3,7 @@
    Menyimpan semua halaman supaya aplikasi bisa dibuka tanpa internet.
    File ini adalah templat: app.py mengisi nomor versi dan daftar berkas.
    ========================================================= */
-const VERSI = "5eca04adde";
+const VERSI = "52c3a0842e";
 const CACHE = "phyn-" + VERSI;
 const BERKAS = [
     "./",

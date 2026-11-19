@@ -1,14 +1,11 @@
 /* =========================================================
    Asisten Belajar (kotak chat). Warna mengikuti materi.css
    ========================================================= */
-.peluncur-asisten {
+.tombol-asisten {
     position: fixed;
     right: 20px;
     bottom: 84px;              /* di atas tombol Coretan */
     z-index: 65;               /* di atas arena latihan */
-}
-.peluncur-asisten[hidden] { display: none; }
-.tombol-asisten {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -22,23 +19,7 @@
     cursor: pointer;
 }
 .tombol-asisten:hover { transform: translateY(-2px); }
-.sembunyikan-asisten {
-    position: absolute;
-    top: -9px;
-    right: -9px;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: 2px solid var(--teks, #2b1d1e);
-    border-radius: 50%;
-    background: var(--krem-terang, #fcf9f3);
-    color: var(--teks, #2b1d1e);
-    font: 800 11px "Plus Jakarta Sans", Arial, sans-serif;
-    cursor: pointer;
-}
-.sembunyikan-asisten:hover { background: var(--merah, #7d2027); color: var(--krem-terang, #fcf9f3); }
+.tombol-asisten[hidden] { display: none; }
 
 .asisten {
     position: fixed;
@@ -106,13 +87,13 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
-.asisten-pesan.asisten {
+.asisten-pesan.dari-asisten {
     align-self: flex-start;
     border: 1.5px solid var(--krem-garis, #e8dfd0);
     border-bottom-left-radius: 4px;
     background: #fff;
 }
-.asisten-pesan.siswa {
+.asisten-pesan.dari-siswa {
     align-self: flex-end;
     border-bottom-right-radius: 4px;
     background: var(--merah, #7d2027);
@@ -170,7 +151,6 @@
 .asisten-form button:disabled { opacity: .5; cursor: wait; }
 
 @media (max-width: 520px) {
-    .peluncur-asisten { right: 16px; bottom: 80px; }
-    .tombol-asisten { padding: 11px 15px; }
+    .tombol-asisten { right: 16px; bottom: 80px; padding: 11px 15px; }
     .asisten { right: 16px; left: 16px; bottom: 16px; width: auto; height: calc(100vh - 96px); }
 }
