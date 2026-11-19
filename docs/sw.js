@@ -3,7 +3,7 @@
    Menyimpan semua halaman supaya aplikasi bisa dibuka tanpa internet.
    File ini adalah templat: app.py mengisi nomor versi dan daftar berkas.
    ========================================================= */
-const VERSI = "a42266a2b1";
+const VERSI = "96658da882";
 const CACHE = "phyn-" + VERSI;
 const BERKAS = [
     "./",
@@ -57,10 +57,12 @@ const BERKAS = [
 ];
 
 // Pasang: simpan semua berkas ke cache
+// cache: "reload" = ambil langsung dari server, BUKAN dari cache browser,
+// supaya versi baru tidak ikut menyimpan file lama (GitHub menyimpan cache ±10 menit)
 self.addEventListener("install", (e) => {
     e.waitUntil(
         caches.open(CACHE)
-            .then((cache) => cache.addAll(BERKAS))
+            .then((cache) => cache.addAll(BERKAS.map((u) => new Request(u, { cache: "reload" }))))
             .then(() => self.skipWaiting())
     );
 });

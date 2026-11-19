@@ -8,10 +8,12 @@ const CACHE = "phyn-" + VERSI;
 const BERKAS = __BERKAS__;
 
 // Pasang: simpan semua berkas ke cache
+// cache: "reload" = ambil langsung dari server, BUKAN dari cache browser,
+// supaya versi baru tidak ikut menyimpan file lama (GitHub menyimpan cache ±10 menit)
 self.addEventListener("install", (e) => {
     e.waitUntil(
         caches.open(CACHE)
-            .then((cache) => cache.addAll(BERKAS))
+            .then((cache) => cache.addAll(BERKAS.map((u) => new Request(u, { cache: "reload" }))))
             .then(() => self.skipWaiting())
     );
 });
