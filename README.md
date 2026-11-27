@@ -75,7 +75,7 @@ Chatbot yang **membimbing siswa langkah demi langkah** tanpa langsung memberi ja
 browser siswa  →  backend Flask (/api/asisten, API Key di .env)  →  API DeepSeek
 ```
 
-1. Salin `.env.example` menjadi `.env`, lalu isi `DEEPSEEK_API_KEY` (dari https://platform.deepseek.com).
+1. Salin `.env.example` menjadi `.env`, pilih layanan di `AI_PENYEDIA` (`deepseek`, `groq`, atau `openrouter`), lalu isi API Key layanan itu (misalnya `DEEPSEEK_API_KEY` dari https://platform.deepseek.com).
    File `.env` **tidak ikut ter-upload** ke GitHub karena tercantum di `.gitignore`.
 2. Jalankan `python app.py`, buka http://127.0.0.1:5000/, lalu klik tombol **🤖 Asisten**.
 3. Cara asisten membimbing diatur di `asisten_aturan.md` (tahapan Mathematical Literacy, RMT,
