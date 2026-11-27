@@ -80,9 +80,10 @@ browser siswa  →  backend Flask (/api/asisten, API Key di .env)  →  API Deep
 2. Jalankan `python app.py`, buka http://127.0.0.1:5000/, lalu klik tombol **🤖 Asisten**.
 3. Cara asisten membimbing diatur di `asisten_aturan.md` (tahapan Mathematical Literacy, RMT,
    Cognitive Load, dan kesulitan siswa dari hasil wawancara).
-4. Agar asisten bisa dipakai di web GitHub Pages, backend perlu di-online-kan (misalnya Render,
-   *start command* `gunicorn app:app`, API Key diisi di *Environment Variables*), lalu alamat
-   backend ditulis di `static/asisten-config.js`.
+4. Agar asisten bisa dipakai di web GitHub Pages, backend dijalankan di **PythonAnywhere** (gratis):
+   `app.py`, `asisten.py`, dan `asisten_aturan.md` di-upload ke server, API Key ditulis di file `.env`
+   di server (bukan di GitHub), lalu alamat backend ditulis di `static/asisten-config.js`.
+   Cek backend menyala lewat `/api/status`.
 
 ## Akun siswa (opsional)
 

@@ -10,5 +10,5 @@
    API Key tetap rahasia di file .env pada backend.
    ========================================================= */
 window.PHYN_ASISTEN = {
-    alamat: "",
+    alamat: "https://nasywaakurniawan.pythonanywhere.com",
 };

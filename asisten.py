@@ -181,6 +181,13 @@ def tanya_asisten():
     return jsonify(balasan=balasan)
 
 
+# Cek cepat apakah backend menyala (buka /api/status di browser)
+@asisten.route("/api/status")
+def status_asisten():
+    return jsonify(status="menyala", layanan=AI["nama"], model=MODEL,
+                   api_key_terisi=bool(os.environ.get(AI["kunci"], "").strip()))
+
+
 # CORS: izinkan web di GitHub Pages memanggil backend ini
 @asisten.after_app_request
 def izinkan_asal(respons):
